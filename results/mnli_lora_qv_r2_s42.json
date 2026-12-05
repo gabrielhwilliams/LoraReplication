@@ -1,0 +1,36 @@
+{
+  "run_id": "mnli_lora_qv_r2_s42",
+  "task": "mnli",
+  "mode": "lora",
+  "r": 2,
+  "alpha": 16,
+  "targets": [
+    "query",
+    "value"
+  ],
+  "lora_params": 196608,
+  "trainable_params": 1249283,
+  "total_params": 355559427,
+  "peak_vram_mb": 1906.3,
+  "best_score": 0.8998471726948548,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 0.4134980093546921,
+      "time_sec": 4762.67,
+      "accuracy": 0.8970962812022415
+    },
+    {
+      "epoch": 2,
+      "loss": 0.3132420307343444,
+      "time_sec": 4763.53,
+      "accuracy": 0.8988283239938869
+    },
+    {
+      "epoch": 3,
+      "loss": 0.3015520799579645,
+      "time_sec": 4766.11,
+      "accuracy": 0.8998471726948548
+    }
+  ]
+}

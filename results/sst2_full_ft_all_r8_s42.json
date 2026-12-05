@@ -1,0 +1,45 @@
+{
+  "run_id": "sst2_full_ft_all_r8_s42",
+  "task": "sst2",
+  "mode": "full_ft",
+  "r": null,
+  "alpha": null,
+  "targets": "all",
+  "lora_params": 0,
+  "trainable_params": 355361794,
+  "total_params": 355361794,
+  "peak_vram_mb": 3643.4,
+  "best_score": 0.9472477064220184,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 0.4383139567250594,
+      "time_sec": 782.6,
+      "accuracy": 0.9380733944954128
+    },
+    {
+      "epoch": 2,
+      "loss": 0.2056976390847684,
+      "time_sec": 784.0,
+      "accuracy": 0.9415137614678899
+    },
+    {
+      "epoch": 3,
+      "loss": 0.19449294717747923,
+      "time_sec": 781.49,
+      "accuracy": 0.9472477064220184
+    },
+    {
+      "epoch": 4,
+      "loss": 0.1911065833302405,
+      "time_sec": 778.03,
+      "accuracy": 0.9472477064220184
+    },
+    {
+      "epoch": 5,
+      "loss": 0.1908303158866538,
+      "time_sec": 778.71,
+      "accuracy": 0.9472477064220184
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "run_id": "cola_full_ft_all_r8_s42",
+  "task": "cola",
+  "mode": "full_ft",
+  "r": null,
+  "alpha": null,
+  "targets": "all",
+  "lora_params": 0,
+  "trainable_params": 355361794,
+  "total_params": 355361794,
+  "peak_vram_mb": 3442.1,
+  "best_score": 0.5420103254163773,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 0.6527672313084112,
+      "time_sec": 74.55,
+      "matthews_correlation": 0.0
+    },
+    {
+      "epoch": 2,
+      "loss": 0.5589953271028038,
+      "time_sec": 74.14,
+      "matthews_correlation": 0.018148342420931135
+    },
+    {
+      "epoch": 3,
+      "loss": 0.5172988463785047,
+      "time_sec": 74.01,
+      "matthews_correlation": 0.06558874629318973
+    },
+    {
+      "epoch": 4,
+      "loss": 0.4857677424065421,
+      "time_sec": 74.13,
+      "matthews_correlation": 0.3569312803240994
+    },
+    {
+      "epoch": 5,
+      "loss": 0.46578928154205607,
+      "time_sec": 74.16,
+      "matthews_correlation": 0.45214457526429386
+    },
+    {
+      "epoch": 6,
+      "loss": 0.45762631425233646,
+      "time_sec": 74.4,
+      "matthews_correlation": 0.5079531963854501
+    },
+    {
+      "epoch": 7,
+      "loss": 0.44797933703271026,
+      "time_sec": 74.37,
+      "matthews_correlation": 0.5236201884746546
+    },
+    {
+      "epoch": 8,
+      "loss": 0.44319509345794394,
+      "time_sec": 74.56,
+      "matthews_correlation": 0.5340435327165364
+    },
+    {
+      "epoch": 9,
+      "loss": 0.44061404789719627,
+      "time_sec": 73.63,
+      "matthews_correlation": 0.5344637476244424
+    },
+    {
+      "epoch": 10,
+      "loss": 0.44051547897196264,
+      "time_sec": 73.62,
+      "matthews_correlation": 0.5420103254163773
+    },
+    {
+      "epoch": 11,
+      "loss": 0.4349463346962617,
+      "time_sec": 73.64,
+      "matthews_correlation": 0.5369212508130874
+    },
+    {
+      "epoch": 12,
+      "loss": 0.43464697721962614,
+      "time_sec": 73.82,
+      "matthews_correlation": 0.5393987037492279
+    },
+    {
+      "epoch": 13,
+      "loss": 0.43752007885514016,
+      "time_sec": 73.63,
+      "matthews_correlation": 0.5367820334111587
+    },
+    {
+      "epoch": 14,
+      "loss": 0.43454658294392523,
+      "time_sec": 73.62,
+      "matthews_correlation": 0.5367820334111587
+    },
+    {
+      "epoch": 15,
+      "loss": 0.4334331191588785,
+      "time_sec": 73.88,
+      "matthews_correlation": 0.5341602366353293
+    }
+  ]
+}

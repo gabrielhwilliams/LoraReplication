@@ -1,0 +1,50 @@
+{
+  "run_id": "sst2_lora_qkvd_r4_s42",
+  "task": "sst2",
+  "mode": "lora",
+  "r": 4,
+  "alpha": 16,
+  "targets": [
+    "query",
+    "key",
+    "value",
+    "dense"
+  ],
+  "lora_params": 1777664,
+  "trainable_params": 2829314,
+  "total_params": 357139458,
+  "peak_vram_mb": 1599.3,
+  "best_score": 0.9621559633027523,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 0.27233104569894967,
+      "time_sec": 525.76,
+      "accuracy": 0.948394495412844
+    },
+    {
+      "epoch": 2,
+      "loss": 0.15035838944894966,
+      "time_sec": 526.63,
+      "accuracy": 0.9564220183486238
+    },
+    {
+      "epoch": 3,
+      "loss": 0.1157727203006699,
+      "time_sec": 525.35,
+      "accuracy": 0.9587155963302753
+    },
+    {
+      "epoch": 4,
+      "loss": 0.09608667695324098,
+      "time_sec": 526.68,
+      "accuracy": 0.9621559633027523
+    },
+    {
+      "epoch": 5,
+      "loss": 0.08873951927783087,
+      "time_sec": 528.09,
+      "accuracy": 0.9621559633027523
+    }
+  ]
+}

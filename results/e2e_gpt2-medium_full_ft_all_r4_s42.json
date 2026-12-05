@@ -1,0 +1,50 @@
+{
+  "run_id": "e2e_gpt2-medium_full_ft_all_r4_s42",
+  "model": "openai-community/gpt2-medium",
+  "mode": "full_ft",
+  "r": null,
+  "alpha": null,
+  "targets": "all",
+  "lora_params": 0,
+  "trainable_params": 354823168,
+  "total_params": 354823168,
+  "peak_vram_mb": 4839.3,
+  "best_bleu": 35.3,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 1.5123,
+      "time_sec": 1138.57,
+      "bleu": 34.12,
+      "rouge_l": 54.59
+    },
+    {
+      "epoch": 2,
+      "loss": 1.254,
+      "time_sec": 1139.01,
+      "bleu": 35.25,
+      "rouge_l": 54.59
+    },
+    {
+      "epoch": 3,
+      "loss": 1.2388,
+      "time_sec": 1138.09,
+      "bleu": 35.3,
+      "rouge_l": 54.49
+    },
+    {
+      "epoch": 4,
+      "loss": 1.2356,
+      "time_sec": 1136.67,
+      "bleu": 35.24,
+      "rouge_l": 54.3
+    },
+    {
+      "epoch": 5,
+      "loss": 1.235,
+      "time_sec": 1138.45,
+      "bleu": 35.23,
+      "rouge_l": 54.33
+    }
+  ]
+}

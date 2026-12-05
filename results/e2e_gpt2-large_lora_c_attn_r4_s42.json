@@ -1,0 +1,52 @@
+{
+  "run_id": "e2e_gpt2-large_lora_c_attn_r4_s42",
+  "model": "openai-community/gpt2-large",
+  "mode": "lora",
+  "r": 4,
+  "alpha": 32,
+  "targets": [
+    "c_attn"
+  ],
+  "lora_params": 737280,
+  "trainable_params": 737280,
+  "total_params": 774767360,
+  "peak_vram_mb": 4612.9,
+  "best_bleu": 37.37,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 1.3441,
+      "time_sec": 1401.64,
+      "bleu": 35.32,
+      "rouge_l": 54.15
+    },
+    {
+      "epoch": 2,
+      "loss": 1.1374,
+      "time_sec": 1402.37,
+      "bleu": 36.94,
+      "rouge_l": 54.98
+    },
+    {
+      "epoch": 3,
+      "loss": 1.1054,
+      "time_sec": 1400.82,
+      "bleu": 36.89,
+      "rouge_l": 54.71
+    },
+    {
+      "epoch": 4,
+      "loss": 1.0908,
+      "time_sec": 1401.67,
+      "bleu": 37.19,
+      "rouge_l": 54.9
+    },
+    {
+      "epoch": 5,
+      "loss": 1.0844,
+      "time_sec": 1405.51,
+      "bleu": 37.37,
+      "rouge_l": 54.86
+    }
+  ]
+}

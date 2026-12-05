@@ -1,0 +1,108 @@
+{
+  "run_id": "cola_lora_qv_r8_s42",
+  "task": "cola",
+  "mode": "lora",
+  "r": 8,
+  "alpha": 16,
+  "targets": [
+    "query",
+    "value"
+  ],
+  "lora_params": 786432,
+  "trainable_params": 1838082,
+  "total_params": 356148226,
+  "peak_vram_mb": 1163.7,
+  "best_score": 0.6651597656677375,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 0.5715391355140187,
+      "time_sec": 32.9,
+      "matthews_correlation": 0.5939278343015987
+    },
+    {
+      "epoch": 2,
+      "loss": 0.4114622882593458,
+      "time_sec": 32.74,
+      "matthews_correlation": 0.5837777296837244
+    },
+    {
+      "epoch": 3,
+      "loss": 0.35418826664719627,
+      "time_sec": 32.79,
+      "matthews_correlation": 0.6342890666845706
+    },
+    {
+      "epoch": 4,
+      "loss": 0.3170761536214953,
+      "time_sec": 32.9,
+      "matthews_correlation": 0.6563117007938086
+    },
+    {
+      "epoch": 5,
+      "loss": 0.2831929714880257,
+      "time_sec": 33.02,
+      "matthews_correlation": 0.638125196797487
+    },
+    {
+      "epoch": 6,
+      "loss": 0.2639424832067757,
+      "time_sec": 33.24,
+      "matthews_correlation": 0.6602295783880692
+    },
+    {
+      "epoch": 7,
+      "loss": 0.23659633743428737,
+      "time_sec": 33.36,
+      "matthews_correlation": 0.6529329633658166
+    },
+    {
+      "epoch": 8,
+      "loss": 0.2097857608973423,
+      "time_sec": 33.36,
+      "matthews_correlation": 0.6432684751846408
+    },
+    {
+      "epoch": 9,
+      "loss": 0.19335675105870326,
+      "time_sec": 32.95,
+      "matthews_correlation": 0.6626887559679883
+    },
+    {
+      "epoch": 10,
+      "loss": 0.17738584714515188,
+      "time_sec": 33.05,
+      "matthews_correlation": 0.6577792181478197
+    },
+    {
+      "epoch": 11,
+      "loss": 0.17417254581629674,
+      "time_sec": 33.03,
+      "matthews_correlation": 0.6530734183134956
+    },
+    {
+      "epoch": 12,
+      "loss": 0.16384385723933995,
+      "time_sec": 33.19,
+      "matthews_correlation": 0.6577792181478197
+    },
+    {
+      "epoch": 13,
+      "loss": 0.16599668698890188,
+      "time_sec": 33.06,
+      "matthews_correlation": 0.6577792181478197
+    },
+    {
+      "epoch": 14,
+      "loss": 0.1686094480140187,
+      "time_sec": 33.04,
+      "matthews_correlation": 0.6602760042741034
+    },
+    {
+      "epoch": 15,
+      "loss": 0.15200355030665888,
+      "time_sec": 33.13,
+      "matthews_correlation": 0.6651597656677375
+    }
+  ]
+}
