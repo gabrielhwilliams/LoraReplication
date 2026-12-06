@@ -132,6 +132,8 @@ def main():
         )
         model.enable_input_require_grads()
 
+    if args.mode == "full_ft":
+        model.model.embed_tokens.weight.requires_grad = False
     model.gradient_checkpointing_enable()
 
     trainable_params = sum(p.numel() for p in model.parameters() if p.requires_grad)
@@ -188,6 +190,7 @@ def main():
             running_loss += loss.item()
 
             if step % args.grad_accum == 0 or step == len(train_loader):
+                torch.cuda.empty_cache()
                 torch.nn.utils.clip_grad_norm_(trainable_list, 1.0)
                 optimizer.step()
                 scheduler.step()

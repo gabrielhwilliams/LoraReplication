@@ -1,0 +1,37 @@
+{
+  "run_id": "qwen2.5-3b_full_ft_all_r8_s42",
+  "model": "Qwen/Qwen2.5-3B",
+  "mode": "full_ft",
+  "targets": [
+    "all"
+  ],
+  "r": 8,
+  "alpha": 16,
+  "lr": 2e-05,
+  "total_params": 3085938688,
+  "lora_params": 0,
+  "trainable_params": 2774773760,
+  "zero_shot_acc": 1.4,
+  "best_score": 68.2,
+  "peak_vram_mb": 12171.5,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 0.3262,
+      "gsm8k_acc": 62.4,
+      "sec": 5501.2
+    },
+    {
+      "epoch": 2,
+      "loss": 0.1488,
+      "gsm8k_acc": 68.2,
+      "sec": 5500.8
+    },
+    {
+      "epoch": 3,
+      "loss": 0.0534,
+      "gsm8k_acc": 64.0,
+      "sec": 5510.0
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "run_id": "qwen2.5-3b_lora_qkvogateupdown_r32_s42",
+  "model": "Qwen/Qwen2.5-3B",
+  "mode": "lora",
+  "targets": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "r": 32,
+  "alpha": 64,
+  "lr": 0.0002,
+  "total_params": 3145805824,
+  "lora_params": 59867136,
+  "trainable_params": 59867136,
+  "zero_shot_acc": 1.4,
+  "best_score": 65.4,
+  "peak_vram_mb": 7325.5,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 0.3001,
+      "gsm8k_acc": 65.4,
+      "sec": 4162.2
+    },
+    {
+      "epoch": 2,
+      "loss": 0.1686,
+      "gsm8k_acc": 62.6,
+      "sec": 4180.0
+    },
+    {
+      "epoch": 3,
+      "loss": 0.0699,
+      "gsm8k_acc": 61.0,
+      "sec": 4189.7
+    }
+  ]
+}

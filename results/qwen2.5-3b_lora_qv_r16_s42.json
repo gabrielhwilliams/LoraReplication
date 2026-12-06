@@ -1,0 +1,38 @@
+{
+  "run_id": "qwen2.5-3b_lora_qv_r16_s42",
+  "model": "Qwen/Qwen2.5-3B",
+  "mode": "lora",
+  "targets": [
+    "q_proj",
+    "v_proj"
+  ],
+  "r": 16,
+  "alpha": 32,
+  "lr": 0.0002,
+  "total_params": 3089625088,
+  "lora_params": 3686400,
+  "trainable_params": 3686400,
+  "zero_shot_acc": 1.4,
+  "best_score": 65.6,
+  "peak_vram_mb": 6896.9,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 0.3149,
+      "gsm8k_acc": 64.6,
+      "sec": 3347.9
+    },
+    {
+      "epoch": 2,
+      "loss": 0.2655,
+      "gsm8k_acc": 65.6,
+      "sec": 3327.4
+    },
+    {
+      "epoch": 3,
+      "loss": 0.2463,
+      "gsm8k_acc": 64.0,
+      "sec": 3336.6
+    }
+  ]
+}
