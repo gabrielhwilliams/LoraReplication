@@ -1,3 +1,6 @@
+import torch
+torch.backends.cuda.matmul.allow_tf32 = True
+torch.backends.cudnn.allow_tf32 = True
 from lora import apply_lora, LoRALinear
 import argparse
 import json
@@ -76,7 +79,7 @@ def main():
 
     num_labels = 3 if args.task == "mnli" else 2
     model = AutoModelForSequenceClassification.from_pretrained(
-        args.model, num_labels=num_labels, dtype=torch.bfloat16
+        args.model, num_labels=num_labels, dtype=(torch.float32 if args.mode == "full_ft" else torch.bfloat16)
     ).to(device)
 
     if args.mode == "lora":
