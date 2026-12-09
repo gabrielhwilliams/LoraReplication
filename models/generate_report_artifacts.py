@@ -164,8 +164,8 @@ def main():
 
     # Qwen2.5-3B All-Linear (r=4, 8, 32) vs Full FT
     qw_rs = [4, 8, 32]
-    qw_vals = [get_score(runs[f"qwen2.5-3b_lora_qkvogateupdown_r{r}_s42"]) * 100 for r in qw_rs]
-    qw_ft = get_score(runs["qwen2.5-3b_full_ft_all_r8_s42"]) * 100
+    qw_vals = [get_score(runs[f"qwen2.5-3b_lora_qkvogateupdown_r{r}_s42"]) for r in qw_rs]
+    qw_ft = get_score(runs["qwen2.5-3b_full_ft_all_r8_s42"])
     axes[2].plot(qw_rs, qw_vals, marker="o", linewidth=2, color="#9467bd", label="LoRA (All-Linear)")
     axes[2].axhline(qw_ft, linestyle="--", color="#d62728", label=f"Full FT ({qw_ft:.2f}%)")
     axes[2].set_xscale("log", base=2)
