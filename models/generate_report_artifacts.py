@@ -9,6 +9,15 @@ import matplotlib.pyplot as plt
 
 RES_DIR = "/home/fall2022/ghw8073/681/LoraReplication/results"
 
+plt.rcParams.update({
+    "font.size": 11,
+    "axes.titlesize": 13,
+    "axes.labelsize": 12,
+    "xtick.labelsize": 11,
+    "ytick.labelsize": 11,
+    "legend.fontsize": 10.5,
+})
+
 
 def validate_all():
     jsons = sorted(
@@ -38,7 +47,6 @@ def validate_all():
 def get_score(d):
     if d.get("best_score") is not None:
         return float(d["best_score"])
-    # E2E fallback if best_score is stored inside history
     for key in ("bleu", "nist", "meteor", "rouge_l", "cider"):
         vals = [e[key] for e in d["history"] if key in e]
         if vals:
@@ -47,13 +55,12 @@ def get_score(d):
 
 
 def fmt_pct(x):
-    return f"{x * 100:.2f}%" if x <= 1.0 else f"{x:.2f}"
+    return f"{x * 100:.2f}%" if x <= 1.0 else f"{x:.2f}%"
 
 
 def main():
     runs = validate_all()
 
-    # Multi-seed means for MRPC and CoLA
     mrpc_lora_scores = [get_score(runs[f"mrpc_lora_qv_r8_s{s}"]) for s in (42, 43, 44)]
     cola_lora_scores = [get_score(runs[f"cola_lora_qv_r8_s{s}"]) for s in (42, 43, 44)]
 
@@ -127,61 +134,70 @@ def main():
     out_md = os.path.join(RES_DIR, "report_summary.md")
     with open(out_md, "w") as f:
         f.write("\n".join(md_lines) + "\n")
-    print("\n".join(md_lines))
 
-    # --- Plot 1: Rank Saturation Curves ---
-    fig, axes = plt.subplots(1, 3, figsize=(14, 4.2), dpi=200)
+    # --- Plot 1: Rank Saturation Curves with Standardized 10-Point Y-Axes ---
+    fig, axes = plt.subplots(1, 3, figsize=(15.5, 4.8), dpi=220)
 
-    # MNLI (r=2, 8, 64) vs Full FT
-    mnli_rs = [2, 8, 64]
-    mnli_vals = [get_score(runs[f"mnli_lora_qv_r{r}_s42"]) * 100 for r in mnli_rs]
-    mnli_ft = get_score(runs["mnli_full_ft_all_r8_s42"]) * 100
-    axes[0].plot(mnli_rs, mnli_vals, marker="o", linewidth=2, color="#1f77b4", label="LoRA (q, v)")
-    axes[0].axhline(mnli_ft, linestyle="--", color="#d62728", label=f"Full FT ({mnli_ft:.2f}%)")
-    axes[0].set_xscale("log", base=2)
-    axes[0].set_xticks(mnli_rs)
-    axes[0].set_xticklabels([str(r) for r in mnli_rs])
-    axes[0].set_title("MNLI (RoBERTa-Large)")
-    axes[0].set_xlabel("Rank r")
-    axes[0].set_ylabel("Validation Accuracy (%)")
-    axes[0].grid(True, alpha=0.3)
-    axes[0].legend()
+    panels = [
+        (
+            axes[0],
+            [2, 8, 64],
+            [get_score(runs[f"mnli_lora_qv_r{r}_s42"]) * 100 for r in (2, 8, 64)],
+            get_score(runs["mnli_full_ft_all_r8_s42"]) * 100,
+            "#1f77b4",
+            "LoRA (q, v)",
+            "MNLI (RoBERTa-Large)",
+            "Validation Accuracy (%)",
+            (85.0, 95.0),
+        ),
+        (
+            axes[1],
+            [1, 2, 8],
+            [get_score(runs[f"sst2_lora_qv_r{r}_s42"]) * 100 for r in (1, 2, 8)],
+            get_score(runs["sst2_full_ft_all_r8_s42"]) * 100,
+            "#2ca02c",
+            "LoRA (q, v)",
+            "SST-2 (RoBERTa-Large)",
+            "Validation Accuracy (%)",
+            (90.0, 100.0),
+        ),
+        (
+            axes[2],
+            [4, 8, 32],
+            [get_score(runs[f"qwen2.5-3b_lora_qkvogateupdown_r{r}_s42"]) for r in (4, 8, 32)],
+            get_score(runs["qwen2.5-3b_full_ft_all_r8_s42"]),
+            "#9467bd",
+            "LoRA (All-Linear)",
+            "GSM8K (Qwen2.5-3B)",
+            "Test Accuracy (%)",
+            (60.0, 70.0),
+        ),
+    ]
 
-    # SST-2 (r=1, 2, 8) vs Full FT
-    sst_rs = [1, 2, 8]
-    sst_vals = [get_score(runs[f"sst2_lora_qv_r{r}_s42"]) * 100 for r in sst_rs]
-    sst_ft = get_score(runs["sst2_full_ft_all_r8_s42"]) * 100
-    axes[1].plot(sst_rs, sst_vals, marker="o", linewidth=2, color="#2ca02c", label="LoRA (q, v)")
-    axes[1].axhline(sst_ft, linestyle="--", color="#d62728", label=f"Full FT ({sst_ft:.2f}%)")
-    axes[1].set_xscale("log", base=2)
-    axes[1].set_xticks(sst_rs)
-    axes[1].set_xticklabels([str(r) for r in sst_rs])
-    axes[1].set_title("SST-2 (RoBERTa-Large)")
-    axes[1].set_xlabel("Rank r")
-    axes[1].set_ylabel("Validation Accuracy (%)")
-    axes[1].grid(True, alpha=0.3)
-    axes[1].legend()
-
-    # Qwen2.5-3B All-Linear (r=4, 8, 32) vs Full FT
-    qw_rs = [4, 8, 32]
-    qw_vals = [get_score(runs[f"qwen2.5-3b_lora_qkvogateupdown_r{r}_s42"]) for r in qw_rs]
-    qw_ft = get_score(runs["qwen2.5-3b_full_ft_all_r8_s42"])
-    axes[2].plot(qw_rs, qw_vals, marker="o", linewidth=2, color="#9467bd", label="LoRA (All-Linear)")
-    axes[2].axhline(qw_ft, linestyle="--", color="#d62728", label=f"Full FT ({qw_ft:.2f}%)")
-    axes[2].set_xscale("log", base=2)
-    axes[2].set_xticks(qw_rs)
-    axes[2].set_xticklabels([str(r) for r in qw_rs])
-    axes[2].set_title("GSM8K (Qwen2.5-3B)")
-    axes[2].set_xlabel("Rank r")
-    axes[2].set_ylabel("Test Accuracy (%)")
-    axes[2].grid(True, alpha=0.3)
-    axes[2].legend()
+    for ax, rs, vals, ft_val, color, label, title, ylabel, ylim in panels:
+        ax.plot(rs, vals, marker="o", markersize=8, linewidth=2.5, color=color, label=label)
+        ax.axhline(ft_val, linestyle="--", linewidth=2, color="#d62728", label=f"Full FT ({ft_val:.2f}%)")
+        for r, v in zip(rs, vals):
+            offset_y = -15 if (title.startswith("SST-2") and r == 2) or (title.startswith("MNLI")) else 9
+            ax.annotate(f"{v:.2f}%", xy=(r, v), xytext=(0, offset_y),
+                        textcoords="offset points", ha="center", fontsize=10, fontweight="bold", color=color)
+        ax.set_xscale("log", base=2)
+        ax.set_xticks(rs)
+        ax.set_xticklabels([str(r) for r in rs])
+        ax.set_xlim(rs[0] * 0.72, rs[-1] * 1.38)
+        ax.set_ylim(*ylim)
+        ax.set_yticks(np.arange(ylim[0], ylim[1] + 0.1, 2.0))
+        ax.set_title(title, fontweight="bold", pad=10)
+        ax.set_xlabel("Rank r")
+        ax.set_ylabel(ylabel)
+        ax.grid(True, alpha=0.35)
+        ax.legend(loc="lower right")
 
     plt.tight_layout()
     plt.savefig(os.path.join(RES_DIR, "figure_rank_ablation.png"))
 
     # --- Plot 2: Peak VRAM Scaling Across Architectures ---
-    fig, ax = plt.subplots(figsize=(8.5, 4.6), dpi=200)
+    fig, ax = plt.subplots(figsize=(9.5, 5.2), dpi=220)
     labels = [
         "RoBERTa-Large\n(MNLI, 355M)",
         "GPT-2 Medium\n(E2E, 355M)",
@@ -210,19 +226,21 @@ def main():
         for bar in bars:
             h = bar.get_height()
             ax.annotate(f"{h:.1f} GB", xy=(bar.get_x() + bar.get_width() / 2, h),
-                        xytext=(0, 3), textcoords="offset points", ha="center", va="bottom", fontsize=8.5)
+                        xytext=(0, 4), textcoords="offset points", ha="center", va="bottom",
+                        fontsize=10.5, fontweight="bold")
 
     ax.set_ylabel("Peak GPU VRAM (GB)")
-    ax.set_title("Peak Memory Footprint: Full Fine-Tuning vs. LoRA Across Model Scales")
+    ax.set_title("Peak Memory Footprint: Full Fine-Tuning vs. LoRA Across Model Scales", fontweight="bold", pad=12)
     ax.set_xticks(x)
     ax.set_xticklabels(labels)
-    ax.set_ylim(0, max(ft_vram) * 1.18)
-    ax.grid(True, axis="y", alpha=0.3)
-    ax.legend()
+    ax.set_ylim(0, 14.0)
+    ax.set_yticks(np.arange(0, 14.1, 2.0))
+    ax.grid(True, axis="y", alpha=0.35)
+    ax.legend(loc="upper left")
 
     plt.tight_layout()
     plt.savefig(os.path.join(RES_DIR, "figure_vram_scaling.png"))
-    print("\nSaved results/report_summary.md, results/figure_rank_ablation.png, and results/figure_vram_scaling.png")
+    print("Regenerated figures with wider 10-point scales and larger typography.")
 
 
 if __name__ == "__main__":

@@ -39,8 +39,8 @@
 
 | Run ID | Mode | Target Modules | Rank ($r$) | Trainable Params (% Total) | Peak VRAM (MB) | GSM8K Acc. |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: |
-| `qwen2.5-3b_full_ft_all_r8_s42` | full_ft | `all` | - | 2,774,773,760 (89.92%) | 12171.5 | **68.20** |
-| `qwen2.5-3b_lora_qv_r16_s42` | lora | `q_proj,v_proj` | 16 | 3,686,400 (0.12%) | 6896.9 | **65.60** |
-| `qwen2.5-3b_lora_qkvogateupdown_r4_s42` | lora | `q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj` | 4 | 7,483,392 (0.24%) | 6925.8 | **67.00** |
-| `qwen2.5-3b_lora_qkvogateupdown_r8_s42` | lora | `q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj` | 8 | 14,966,784 (0.48%) | 6982.9 | **67.20** |
-| `qwen2.5-3b_lora_qkvogateupdown_r32_s42` | lora | `q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj` | 32 | 59,867,136 (1.90%) | 7325.5 | **65.40** |
+| `qwen2.5-3b_full_ft_all_r8_s42` | full_ft | `all` | - | 2,774,773,760 (89.92%) | 12171.5 | **68.20%** |
+| `qwen2.5-3b_lora_qv_r16_s42` | lora | `q_proj,v_proj` | 16 | 3,686,400 (0.12%) | 6896.9 | **65.60%** |
+| `qwen2.5-3b_lora_qkvogateupdown_r4_s42` | lora | `q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj` | 4 | 7,483,392 (0.24%) | 6925.8 | **67.00%** |
+| `qwen2.5-3b_lora_qkvogateupdown_r8_s42` | lora | `q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj` | 8 | 14,966,784 (0.48%) | 6982.9 | **67.20%** |
+| `qwen2.5-3b_lora_qkvogateupdown_r32_s42` | lora | `q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj` | 32 | 59,867,136 (1.90%) | 7325.5 | **65.40%** |
